@@ -1,0 +1,42 @@
+## .NET / C# build artifacts
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snupkg
+*.cache
+
+## JetBrains Rider
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+## Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Logs & Test Results
+[Ll]ogs/
+*.log
+TestResults/
+coverage/
+
+## Local secrets & overrides
+.env
+.env.*
+*.local.json
+secrets.json
+
+## Windows / macOS system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
