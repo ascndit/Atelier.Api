@@ -1,6 +1,80 @@
-@Atelier.Api_HostAddress = http://localhost:5225
+@baseUrl = http://localhost:5225
 
-GET {{Atelier.Api_HostAddress}}/weatherforecast/
+### 1. Публичный каталог: направления
+GET {{baseUrl}}/api/directions
+Accept: application/json
+
+### 2. Публичный каталог: проекты по направлению
+GET {{baseUrl}}/api/projects?directionSlug=mebel
+Accept: application/json
+
+### 3. Портфолио и контент: работы, статьи, FAQ, контакты
+GET {{baseUrl}}/api/works
 Accept: application/json
 
 ###
+GET {{baseUrl}}/api/articles
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/faq
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/contacts
+Accept: application/json
+
+### 4. Проверка валидации заявки (ожидаем 400 Bad Request)
+POST {{baseUrl}}/api/requests
+Content-Type: application/json
+
+{
+  "customerName": "",
+  "phone": "123"
+}
+
+### 5. Создание валидной заявки (ожидаем 201 Created)
+POST {{baseUrl}}/api/requests
+Content-Type: application/json
+
+{
+  "customerName": "Тест Клиент",
+  "phone": "+7 (999) 111-22-33",
+  "email": "test@example.com",
+  "comment": "Проверка сквозного сценария",
+  "projectId": 1,
+  "sourcePage": "/catalog"
+}
+
+### 6. Проверка защиты админки без токена (ожидаем 401 Unauthorized)
+GET {{baseUrl}}/api/admin/requests
+Accept: application/json
+
+### 7. Вход администратора (токен автоматически сохранится в {{token}})
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@atelier-uyuta.ru",
+  "password": "Admin123!"
+}
+
+> {%
+    client.global.set("token", response.body.accessToken);
+%}
+
+### 8. Проверка профиля по токену (ожидаем 200 OK)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 9. Админка: список заявок и справочник статусов
+GET {{baseUrl}}/api/admin/requests
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/api/admin/requests/statuses
+Authorization: Bearer {{token}}
+
+### 10. Админка: список пользователей (доступно только superadmin)
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{token}}
