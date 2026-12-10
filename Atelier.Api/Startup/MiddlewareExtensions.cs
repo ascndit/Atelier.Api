@@ -12,22 +12,25 @@ public static class MiddlewareExtensions
         {
             app.MapGet("/", () => Results.Redirect("/swagger"))
                 .ExcludeFromDescription();
-            
+
             app.MapOpenApi();
-            
+
             app.UseSwaggerUI(options =>
             {
                 options.SwaggerEndpoint("/openapi/v1.json", "Atelier API v1");
                 options.RoutePrefix = "swagger";
             });
-            
+
             app.MapScalarApiReference();
         }
 
         app.UseHttpsRedirection();
         app.UseCors("FrontendPolicy");
         
-        app.MapApplicationEndpoints();
+        app.UseAuthentication();
+        app.UseAuthorization();
+
+        app.MapControllers();
 
         return app;
     }
